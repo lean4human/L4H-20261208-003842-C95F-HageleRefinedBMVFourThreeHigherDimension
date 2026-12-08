@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003842-C95F-HageleRefinedBMVFourThreeHigherDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(d\\ge 4\\) be an integer and let \\(H,K\\) be complex Hermitian \\(d\\times d\\) matrices. Put \\(A=\\exp H\\) and \\(B=\\exp K\\). Let \\(\\mathcal W_{4,3}\\) be the set of the \\(\\binom{7}{3}=35\\) ordered words with four letters \\(A\\) and three letters \\(B\\). Write \\(W(A,B)\\) for the product in the order specified by \\(W\\).\n\nDoes the following inequality hold for every such pair?\n\\[\n\\frac{1}{35}\\sum_{W\\in\\mathcal W_{4,3}}\\operatorname{Tr}(W(A,B))\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl(\\exp(4H+3K)\\bigr).\n\\]\n\nHere \\(\\operatorname{Tr}\\) is the ordinary matrix trace. Both sides are real. Reversing a word takes its trace to its complex conjugate and permutes the set of words. The matrix \\(\\exp(4H+3K)\\) is Hermitian.",
+          "title": "The refined Bessis–Moussa–Villani lower bound for four and three factors in dimensions at least four",
+          "value": "This is the seven-letter, four-and-three case of the refined trace lower bound. Above dimension three, several index triangles can share the same edge, which is where the pairing in the original proof ceases to apply directly."
+        },
+        "zh": {
+          "statement": "设 \\(d\\ge 4\\) 为整数，\\(H,K\\) 为复厄米 \\(d\\times d\\) 矩阵。令 \\(A=\\exp H\\)、\\(B=\\exp K\\)。记 \\(\\mathcal W_{4,3}\\) 为由四个字母 \\(A\\) 和三个字母 \\(B\\) 组成的全部 \\(\\binom{7}{3}=35\\) 个有序字，\\(W(A,B)\\) 表示按字 \\(W\\) 的顺序得到的矩阵乘积。\n\n对每一对满足上述条件的矩阵，是否都有\n\\[\n\\frac{1}{35}\\sum_{W\\in\\mathcal W_{4,3}}\\operatorname{Tr}(W(A,B))\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl(\\exp(4H+3K)\\bigr)?\n\\]\n\n这里 \\(\\operatorname{Tr}\\) 是通常的矩阵迹。两边均为实数。反转字序会把相应的迹变为其复共轭，并置换整个字集。矩阵 \\(\\exp(4H+3K)\\) 为厄米矩阵。",
+          "title": "精细 Bessis–Moussa–Villani 猜想的四因子与三因子下界（维数至少为四）",
+          "value": "这是精细迹下界中七个因子按四与三分配的情形。维数超过三时，多个指标三角形可以共用一条边，因此原文的配对论证无法直接推广。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, p. 8, §7(iii), (4,3) for d ≥ 4. Eq. (1) and Theorem 1 (p. 2), Lemma 1 (p. 3).",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele stated the higher-dimensional case in §7(iii) and proved the lower-dimensional case in Theorem 1. The trureturing contributors established the unrestricted finite-dimensional exponential comparison in RefinedBMV.L43_all, merged in PR #32629 (2026-11-21).",
+        "revision": "474c00639a77c1e7d10997b380a988ac29326d68",
+        "sha256": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9"
+      },
+      "state": "preparing",
+      "target_digest": "6db1378a9809d13ac7af6a54ea69e9c200b84ac219fdf8811533be80a2de434d"
+    }
+  }
 }
