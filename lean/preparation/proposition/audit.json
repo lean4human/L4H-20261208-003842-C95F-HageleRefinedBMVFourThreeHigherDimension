@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included dimension is four. Theorem 1(b) and (c) cover dimensions through three.",
+      "clause": "dimension",
+      "conclusion": "The inequality is asserted at every eligible dimension.",
+      "definitions": "Fin d is an index type of cardinality d.",
+      "dependencies": "The natural-number order encodes the bound 4 ≤ d, and Fin d has exactly d elements.",
+      "hypotheses": "The dimension is finite and at least four.",
+      "nonvacuity": "The dimension d = 4 is eligible.",
+      "quantifiers": "Every natural number d satisfying 4 ≤ d, equivalent to every integer d ≥ 4.",
+      "scope_and_credit": "Hägele v1 §7(iii) on PDF page 8 and Theorem 1 on PDF page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses also allow zero, indefinite, singular, and repeated-spectrum Hermitian inputs.",
+      "clause": "complex-hermitian-pair",
+      "conclusion": "The comparison holds for every such pair.",
+      "definitions": "A square matrix with both indices Fin d and entries ℂ is a complex d × d matrix.",
+      "dependencies": "Matrix and Matrix.IsHermitian.",
+      "hypotheses": "Both inputs are Hermitian, meaning equality with their conjugate transpose.",
+      "nonvacuity": "Both zero matrices are Hermitian for every eligible d.",
+      "quantifiers": "For each eligible dimension, universally quantify both matrices independently.",
+      "scope_and_credit": "Hägele v1 Eq. (1), PDF page 2. H and K are the source's α and β.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero Hermitian input gives the identity letter.",
+      "clause": "exponential-letters",
+      "conclusion": "The word evaluation receives exp H as its first letter and exp K as its second.",
+      "definitions": "NormedSpace.exp is the matrix exponential on the finite complex matrix algebra.",
+      "dependencies": "Mathlib.Analysis.Normed.Algebra.MatrixExponential.",
+      "hypotheses": "The pair has the two Hermitian hypotheses already recorded.",
+      "nonvacuity": "Taking H = K = 0 gives both letters equal to the identity.",
+      "quantifiers": "The letters are determined by each quantified pair H,K.",
+      "scope_and_credit": "Hägele v1 Eq. (1) specializes the letters to e^α and e^β.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-count branches force the remaining letter, and the empty word is the base case.",
+      "clause": "ordered-words",
+      "conclusion": "Every word with the prescribed counts appears exactly once.",
+      "definitions": "true labels A and false labels B. Recursion partitions words by their first letter.",
+      "dependencies": "The two nonempty branches have disjoint first letters. Each branch prepends its letter to the full smaller list.",
+      "hypotheses": "The counts are fixed by Hagele43.words 4 3 in the mean.",
+      "nonvacuity": "There are seven choose three = 35 words, including AAAABBB.",
+      "quantifiers": "The enumeration traverses every placement of the three second letters in seven positions.",
+      "scope_and_credit": "Hägele v1 definition of A_{n,m} preceding Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tail evaluates to the identity matrix.",
+      "clause": "ordered-products",
+      "conclusion": "The product is taken in the displayed order.",
+      "definitions": "Left multiplication by the initial letter followed by recursive evaluation preserves the word order.",
+      "dependencies": "Matrix multiplication and its identity.",
+      "hypotheses": "A and B share the matrix algebra of size d.",
+      "nonvacuity": "The allowed word AAAABBB evaluates, in order, to A^4 B^3. At zero inputs it evaluates to the identity matrix.",
+      "quantifiers": "For each enumerated word, evaluate its matrix product.",
+      "scope_and_credit": "Hägele v1 p. 2, the Hurwitz word sum defining the mean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For H = K = 0 the average is d, including at d = 4.",
+      "clause": "trace-average",
+      "conclusion": "The word mean is the side bounded below by the exponential trace.",
+      "definitions": "Matrix.trace sums the diagonal without dividing by d.",
+      "dependencies": "Matrix.trace, ordered word evaluation and complex division by the real integer 35.",
+      "hypotheses": "The factor 35 is the number of labeled words, including when the evaluated matrices coincide.",
+      "nonvacuity": "The list is nonempty and the denominator is nonzero.",
+      "quantifiers": "Sum the ordinary traces over all words once and divide by 35.",
+      "scope_and_credit": "Hägele v1 p. 2, A_{4,3} from the definition of A_{n,m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 4 and H = K = 0 both sides equal four.",
+      "clause": "positive-inequality",
+      "conclusion": "The exponential trace is at most the mean trace, the affirmative lower-bound assertion (L_{4,3}).",
+      "definitions": "The exponential argument has real scalar weights four on H and three on K.",
+      "dependencies": "Matrix exponential, ordinary trace, real scalar multiplication, and real order.",
+      "hypotheses": "The quantified inputs are precisely the dimension and Hermitian pair described above.",
+      "nonvacuity": "The assertion includes all noncommuting Hermitian pairs, and the hypotheses also admit the zero pair.",
+      "quantifiers": "For all eligible dimensions and Hermitian pairs.",
+      "scope_and_credit": "Hägele v1 Eq. (1), (L_{n,m}) on PDF page 2, §7(iii) on page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A palindromic word has real trace by the same adjoint identity.",
+      "clause": "real-traces",
+      "conclusion": "Real parts encode exactly the comparison of the two real trace values.",
+      "definitions": "Taking adjoints reverses products and conjugates trace. The matrix exponential preserves Hermitian matrices.",
+      "dependencies": "Word reversal is a bijection preserving both counts. The sum is invariant under that bijection and division by 35 is real.",
+      "hypotheses": "The letters exp H and exp K and the matrix exp(4H+3K) are Hermitian.",
+      "nonvacuity": "The zero pair gives real ordinary trace d on both sides.",
+      "quantifiers": "For each eligible pair, both full complex expressions are fixed by conjugation.",
+      "scope_and_credit": "Real reading of Hägele v1 Eq. (1) and the frozen Chinese and English statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70f415dc6e47ca0d08c5cca17c099738f23bb3925cf18c0c9984fe3c4f5bf56d",
+  "repository": "lean4human/L4H-20261208-003842-C95F-HageleRefinedBMVFourThreeHigherDimension",
+  "reviewer_operation": "site-review-c1ravj2xM915iiXG6wJK9RWTC9yIqmgbvA6idvmimEw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v1 PDF, Eq. (1), Theorem 1, Lemma 1 and §7(iii) together identify the complete (4,3) lower-bound question for d ≥ 4. The two language versions and literal frozen source and Lean anchors agree on the dimension, complex Hermitian domain, exponential letters, ordered word set and product, ordinary trace average and direction. Reversing the words justifies taking real parts. Simultaneously exchanging both inputs and both counts preserves the two expressions by Lemma 1 and commutativity of matrix addition. The pinned declaration RefinedBMV.L43_all proves the positive assertion in every finite dimension, with the cycle-orbit mean converted to the 35-word mean by RefinedBMV.mean43_eq_enumerated. The original v1 asked the higher-dimensional question, supporting the open-question registration.",
+  "source_digest": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9",
+  "target_id": "proposition"
+}
