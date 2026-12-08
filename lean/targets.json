@@ -24,6 +24,30 @@
           "value": "这是精细迹下界中七个因子按四与三分配的情形。维数超过三时，多个指标三角形可以共用一条边，因此原文的配对论证无法直接推广。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension four is included and every greater finite dimension is covered. Theorem 1(b)–(c) of v1 covers d ≤ 3, and the swapped (3,4) problem has the same dimension range by Lemma 1.",
+        "correspondence": {
+          "conclusion": "The trace of exp(4H+3K) is at most the word mean. Reversal and adjoints make the mean real, and the exponential of the Hermitian linear combination has real trace, so the Lean real-part comparison is exact.",
+          "correspondence": "The production Chinese and English texts and the frozen registry retain the same quantifiers, domains, inputs, definitions and inequality. Lemma 1 gives A_{4,3}(exp H,exp K)=A_{3,4}(exp K,exp H), while 4H+3K=3K+4H for the swapped inputs. The two universal statements are equivalent.",
+          "definitions": "Both languages use the ordinary trace, the 35 ordered products in exp H and exp K, and the exponential of 4H+3K. The Lean definitions enumerate words by their first letters, multiply in order, and divide their trace sum by 35.",
+          "hypotheses": "Each finite dimension d ≥ 4 and independently quantified complex Hermitian matrices H and K of that common size.",
+          "reviewer": "site-review-c1ravj2xM915iiXG6wJK9RWTC9yIqmgbvA6idvmimEw",
+          "scope": "The complete higher-dimensional case named in §7(iii). Theorem 1(b)–(c) supplies the cases d ≤ 3. The author poses the high-dimensional question in v1, and the pinned trureturing theorem later settles it in every finite dimension.",
+          "source_statement": "Daniel Hägele, arXiv:2611.00129v1, §7(iii), PDF p. 8, specifies (4,3) for d ≥ 4. The inequality is (L_{4,3}), the lower side of Eq. (1) on p. 2."
+        },
+        "dependencies": "The target uses Mathlib's finite complex matrix exponential, Hermitian predicates, ordinary trace and real parts. RefinedBMV.L43_all and RefinedBMV.mean43_eq_enumerated at trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c supply the later positive solution.",
+        "domains": "Natural d with 4 ≤ d, Fin d for both matrix indices, complex entries, and the real order after projecting the traces to their real parts.",
+        "evidence": {
+          "audit_sha256": "387134906ba9d95654f6d5b6f0a889c6a35ac8f4fb1ad2e11c28d5b2a6393eb0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70f415dc6e47ca0d08c5cca17c099738f23bb3925cf18c0c9984fe3c4f5bf56d"
+        },
+        "nonvacuity": "At d = 4, H = K = 0 qualifies and both ordinary traces equal four.",
+        "preparer": "site-publication-474c00639a77c1e7d10997b380a988ac29326d68",
+        "reviewer": "site-review-c1ravj2xM915iiXG6wJK9RWTC9yIqmgbvA6idvmimEw",
+        "source_sha256": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9",
+        "target_digest": "6db1378a9809d13ac7af6a54ea69e9c200b84ac219fdf8811533be80a2de434d"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "474c00639a77c1e7d10997b380a988ac29326d68",
         "sha256": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6db1378a9809d13ac7af6a54ea69e9c200b84ac219fdf8811533be80a2de434d"
     }
   }

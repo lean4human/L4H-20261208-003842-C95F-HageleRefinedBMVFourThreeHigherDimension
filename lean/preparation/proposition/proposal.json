@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(d\\ge 4\\) be an integer",
+      "id": "dimension",
+      "lean_fragment": "∀ (d : ℕ), 4 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let \\(H,K\\) be complex Hermitian \\(d\\times d\\) matrices.",
+      "id": "complex-hermitian-pair",
+      "lean_fragment": "∀ (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put \\(A=\\exp H\\) and \\(B=\\exp K\\).",
+      "id": "exponential-letters",
+      "lean_fragment": "(Hagele43.meanTrace (exp H) (exp K)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\mathcal W_{4,3}\\) be the set of the \\(\\binom{7}{3}=35\\) ordered words with four letters \\(A\\) and three letters \\(B\\).",
+      "id": "ordered-words",
+      "lean_fragment": "def Hagele43.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (words a (b + 1)).map (true :: ·) ++ (words (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(W(A,B)\\) for the product in the order specified by \\(W\\).",
+      "id": "ordered-products",
+      "lean_fragment": "| [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{35}\\sum_{W\\in\\mathcal W_{4,3}}\\operatorname{Tr}(W(A,B))",
+      "id": "trace-average",
+      "lean_fragment": "((Hagele43.words 4 3).map (fun w => Matrix.trace (Hagele43.evalWord A B w))).sum / 35",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\;\\ge\\;\n\\operatorname{Tr}\\bigl(\\exp(4H+3K)\\bigr).",
+      "id": "positive-inequality",
+      "lean_fragment": "(Matrix.trace (exp ((4 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (Hagele43.meanTrace (exp H) (exp K)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both sides are real. Reversing a word takes its trace to its complex conjugate and permutes the set of words. The matrix \\(\\exp(4H+3K)\\) is Hermitian.",
+      "id": "real-traces",
+      "lean_fragment": "(Matrix.trace (exp ((4 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (Hagele43.meanTrace (exp H) (exp K)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-474c00639a77c1e7d10997b380a988ac29326d68",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the four-and-three exponential lower bound for every finite dimension from four onwards. Lemma 1 identifies the equivalent three-and-four case after exchanging the letters and counts.",
+      "credit": "Daniel Hägele posed the high-dimensional case in arXiv:2611.00129v1 §7(iii) and established the low-dimensional case in Theorem 1. Trureturing contributors proved RefinedBMV.L43_all, reported in PR #32629.",
+      "motivation": "At d ≥ 4 several index triangles can share an edge, so the pairing in the three-dimensional argument does not directly carry over.",
+      "statement": "Let \\(d\\ge 4\\) be an integer and let \\(H,K\\) be complex Hermitian \\(d\\times d\\) matrices. Put \\(A=\\exp H\\) and \\(B=\\exp K\\). Let \\(\\mathcal W_{4,3}\\) be the set of the \\(\\binom{7}{3}=35\\) ordered words with four letters \\(A\\) and three letters \\(B\\). Write \\(W(A,B)\\) for the product in the order specified by \\(W\\).\n\nDoes the following inequality hold for every such pair?\n\\[\n\\frac{1}{35}\\sum_{W\\in\\mathcal W_{4,3}}\\operatorname{Tr}(W(A,B))\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl(\\exp(4H+3K)\\bigr).\n\\]\n\nHere \\(\\operatorname{Tr}\\) is the ordinary matrix trace. Both sides are real. Reversing a word takes its trace to its complex conjugate and permutes the set of words. The matrix \\(\\exp(4H+3K)\\) is Hermitian.",
+      "title": "The refined Bessis–Moussa–Villani lower bound for four and three factors in dimensions at least four"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖每个至少为四的有限维数，并保留四个与三个因子的指数迹下界。由引理 1，同时交换字母及其个数得到等价的三与四情形。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 §7(iii) 提出高维情形，并在定理 1 证明低维情形。trureturing 贡献者证明了 RefinedBMV.L43_all，见 PR #32629。",
+      "motivation": "维数至少为四时，多个指标三角形可以共用一条边，原文的三维配对论证无法直接推广。",
+      "statement": "设 \\(d\\ge 4\\) 为整数，\\(H,K\\) 为复厄米 \\(d\\times d\\) 矩阵。令 \\(A=\\exp H\\)、\\(B=\\exp K\\)。记 \\(\\mathcal W_{4,3}\\) 为由四个字母 \\(A\\) 和三个字母 \\(B\\) 组成的全部 \\(\\binom{7}{3}=35\\) 个有序字，\\(W(A,B)\\) 表示按字 \\(W\\) 的顺序得到的矩阵乘积。\n\n对每一对满足上述条件的矩阵，是否都有\n\\[\n\\frac{1}{35}\\sum_{W\\in\\mathcal W_{4,3}}\\operatorname{Tr}(W(A,B))\n\\;\\ge\\;\n\\operatorname{Tr}\\bigl(\\exp(4H+3K)\\bigr)?\n\\]\n\n这里 \\(\\operatorname{Tr}\\) 是通常的矩阵迹。两边均为实数。反转字序会把相应的迹变为其复共轭，并置换整个字集。矩阵 \\(\\exp(4H+3K)\\) 为厄米矩阵。",
+      "title": "精细 Bessis–Moussa–Villani 猜想的四因子与三因子下界（维数至少为四）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003842-C95F-HageleRefinedBMVFourThreeHigherDimension",
+  "review_scope": {
+    "boundary_cases": "Dimension four is included and every greater finite dimension is covered. Theorem 1(b)–(c) of v1 covers d ≤ 3, and the swapped (3,4) problem has the same dimension range by Lemma 1.",
+    "correspondence": {
+      "conclusion": "The trace of exp(4H+3K) is at most the word mean. Reversal and adjoints make the mean real, and the exponential of the Hermitian linear combination has real trace, so the Lean real-part comparison is exact.",
+      "correspondence": "The production Chinese and English texts and the frozen registry retain the same quantifiers, domains, inputs, definitions and inequality. Lemma 1 gives A_{4,3}(exp H,exp K)=A_{3,4}(exp K,exp H), while 4H+3K=3K+4H for the swapped inputs. The two universal statements are equivalent.",
+      "definitions": "Both languages use the ordinary trace, the 35 ordered products in exp H and exp K, and the exponential of 4H+3K. The Lean definitions enumerate words by their first letters, multiply in order, and divide their trace sum by 35.",
+      "hypotheses": "Each finite dimension d ≥ 4 and independently quantified complex Hermitian matrices H and K of that common size.",
+      "reviewer": "site-review-c1ravj2xM915iiXG6wJK9RWTC9yIqmgbvA6idvmimEw",
+      "scope": "The complete higher-dimensional case named in §7(iii). Theorem 1(b)–(c) supplies the cases d ≤ 3. The author poses the high-dimensional question in v1, and the pinned trureturing theorem later settles it in every finite dimension.",
+      "source_statement": "Daniel Hägele, arXiv:2611.00129v1, §7(iii), PDF p. 8, specifies (4,3) for d ≥ 4. The inequality is (L_{4,3}), the lower side of Eq. (1) on p. 2."
+    },
+    "dependencies": "The target uses Mathlib's finite complex matrix exponential, Hermitian predicates, ordinary trace and real parts. RefinedBMV.L43_all and RefinedBMV.mean43_eq_enumerated at trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c supply the later positive solution.",
+    "domains": "Natural d with 4 ≤ d, Fin d for both matrix indices, complex entries, and the real order after projecting the traces to their real parts.",
+    "nonvacuity": "At d = 4, H = K = 0 qualifies and both ordinary traces equal four.",
+    "preparer": "site-publication-474c00639a77c1e7d10997b380a988ac29326d68",
+    "reviewer": "site-review-c1ravj2xM915iiXG6wJK9RWTC9yIqmgbvA6idvmimEw",
+    "source_sha256": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9",
+    "target_digest": "6db1378a9809d13ac7af6a54ea69e9c200b84ac219fdf8811533be80a2de434d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, p. 8, §7(iii), (4,3) for d ≥ 4. Eq. (1) and Theorem 1 (p. 2), Lemma 1 (p. 3).",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele stated the higher-dimensional case in §7(iii) and proved the lower-dimensional case in Theorem 1. The trureturing contributors established the unrestricted finite-dimensional exponential comparison in RefinedBMV.L43_all, merged in PR #32629 (2026-11-21).",
+    "revision": "474c00639a77c1e7d10997b380a988ac29326d68",
+    "sha256": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9"
+  },
+  "source_digest": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9",
+  "sources": {
+    "README.md": {
+      "sha256": "77c2f39646e6a65f18214d20afea243acf1aceef4a5ae6216793630dc8b327a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\n\n/-!\nThe word enumeration and evaluation are adapted from trureturing, Apache-2.0.\nSource: D5/S3/Quantum/Analysis/RefinedBMVWords.lean at\n5946c2135a8058501e3e5253290a7f766ae1443c.\n-/\n\nopen NormedSpace\n\n/-- Generate the ordered words with a given number of first and second letters.\nThe Boolean letters true and false represent the first and second matrices. -/\ndef Hagele43.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (words a (b + 1)).map (true :: ·) ++ (words (a + 1) b).map (false :: ·)\n\n/-- Multiply the matrices in the order of the letters. -/\nnoncomputable def Hagele43.evalWord {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w\n\n/-- The unnormalized traces of all 35 words, averaged over the words. -/\nnoncomputable def Hagele43.meanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℂ :=\n  ((Hagele43.words 4 3).map (fun w => Matrix.trace (Hagele43.evalWord A B w))).sum / 35\n\n/-- The high-dimensional (4,3) case of Hägele's equation (1), §7(iii). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 4 ≤ d → ∀ (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (exp ((4 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (Hagele43.meanTrace (exp H) (exp K)).re\n",
+    "state": "preparing",
+    "target_digest": "6db1378a9809d13ac7af6a54ea69e9c200b84ac219fdf8811533be80a2de434d"
+  },
+  "target_id": "proposition"
+}
